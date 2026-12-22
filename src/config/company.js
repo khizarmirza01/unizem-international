@@ -1,7 +1,7 @@
 // Replace null values only with verified company details. Null registration values are hidden.
 export const company = {
   name: 'UniZem International',
-  email: sales@unizeminternational.com, // e.g. sales@yourdomain.com
+  email: null, // e.g. sales@yourdomain.com
   phone: 1234567890, // e.g. +91XXXXXXXXXX
   whatsappNumber: 1234567890, // digits only, include country code; no + or spaces
   registeredAddress: mumbai,
