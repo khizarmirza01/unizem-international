@@ -1,15 +1,15 @@
 // Replace null values only with verified company details. Null registration values are hidden.
 export const company = {
   name: 'UniZem International',
-  email: null, // e.g. sales@yourdomain.com
-  phone: null, // e.g. +91XXXXXXXXXX
-  whatsappNumber: null, // digits only, include country code; no + or spaces
-  registeredAddress: null,
+  email: sales@unizeminternational.com, // e.g. sales@yourdomain.com
+  phone: 1234567890, // e.g. +91XXXXXXXXXX
+  whatsappNumber: 1234567890, // digits only, include country code; no + or spaces
+  registeredAddress: mumbai,
   registrations: {
-    iec: null, // [IEC NUMBER]
-    spicesBoardCres: null, // [SPICES BOARD CRES NUMBER]
-    fssai: null, // [FSSAI NUMBER]
-    gst: null, // [GST NUMBER]
+    iec: LYJPS0934D, // [IEC NUMBER]
+    spicesBoardCres: abc12345, // [SPICES BOARD CRES NUMBER]
+    fssai: abc12345, // [FSSAI NUMBER]
+    gst: abc12345, // [GST NUMBER]
   },
   formEndpoint: null, // [FORM ENDPOINT: Formspree URL or your serverless endpoint]
   recaptchaSiteKey: null, // Optional: [RECAPTCHA SITE KEY]
