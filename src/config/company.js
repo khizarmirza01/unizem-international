@@ -6,10 +6,10 @@ export const company = {
   whatsappNumber: null, // digits only, include country code; no + or spaces
   registeredAddress: null,
   registrations: {
-    iec: LYJPS0934D, // [IEC NUMBER]
-    spicesBoardCres: abc12345, // [SPICES BOARD CRES NUMBER]
-    fssai: abc12345, // [FSSAI NUMBER]
-    gst: abc12345, // [GST NUMBER]
+    iec: 'LYJPS0934D', // [IEC NUMBER]
+    spicesBoardCres: 'abc12345', // [SPICES BOARD CRES NUMBER]
+    fssai: 'abc12345', // [FSSAI NUMBER]
+    gst: 'abc12345', // [GST NUMBER]
   },
   formEndpoint: null, // [FORM ENDPOINT: Formspree URL or your serverless endpoint]
   recaptchaSiteKey: null, // Optional: [RECAPTCHA SITE KEY]
