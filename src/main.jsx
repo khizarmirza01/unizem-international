@@ -13,7 +13,11 @@ const registrations = [
 
 function Logo() {
   return <a className="brand" href="/#home" aria-label="UniZem International home">
-    <img className="brand-logo" src="/logo.webp" alt="UniZem International logo" />
+    <img
+  className="brand-logo"
+  src={`${import.meta.env.BASE_URL}logo.webp`}
+  alt="UniZem International logo"
+/>
   </a>;
 }
 function RegistrationList({ compact = false }) {
