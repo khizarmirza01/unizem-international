@@ -284,6 +284,40 @@ textarea:focus-visible {
   gap: 24px;
   animation: hero-action-reveal 520ms 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-ready [data-reveal="list"] > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-ready [data-reveal="list"].is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-ready [data-reveal="list"].is-visible > *:nth-child(2) {
+  transition-delay: 70ms;
+}
+.reveal-ready [data-reveal="list"].is-visible > *:nth-child(3) {
+  transition-delay: 140ms;
+}
+.reveal-ready [data-reveal="list"].is-visible > *:nth-child(4) {
+  transition-delay: 210ms;
+}
+.reveal-ready [data-reveal="form"] {
+  transition-delay: 100ms;
+}
 .btn {
   min-height: 48px;
   display: inline-flex;
@@ -832,6 +866,18 @@ textarea:focus-visible {
   from {
     opacity: 0;
     transform: translateY(-8px);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
   to {
     opacity: 1;
@@ -1358,6 +1404,21 @@ textarea:focus-visible {
     display: flex;
     animation: menu-open 180ms cubic-bezier(0.16, 1, 0.3, 1);
   }
+  .nav.open > a {
+    animation: menu-item-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .nav.open > a:nth-child(2) {
+    animation-delay: 35ms;
+  }
+  .nav.open > a:nth-child(3) {
+    animation-delay: 70ms;
+  }
+  .nav.open > a:nth-child(4) {
+    animation-delay: 105ms;
+  }
+  .nav.open > a:nth-child(5) {
+    animation-delay: 140ms;
+  }
   .nav-cta {
     justify-content: center;
   }
@@ -1416,10 +1477,20 @@ textarea:focus-visible {
   html {
     scroll-behavior: auto;
   }
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal="list"] > * {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0.01ms !important;
+  }
   .hero-image,
   .hero h1,
   .hero .eyebrow,
   .hero-actions {
+    animation: none !important;
+  }
+  .nav.open,
+  .nav.open > a {
     animation: none !important;
   }
   *,

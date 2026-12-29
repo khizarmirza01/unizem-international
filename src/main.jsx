@@ -280,6 +280,31 @@ function ProductCard({ product }) {
 function HomePage() {
   const [prefill, setPrefill] = useState("");
   useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+
+    const revealElements = document.querySelectorAll("[data-reveal]");
+    if (!revealElements.length) return;
+
+    document.documentElement.classList.add("reveal-ready");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+
+    revealElements.forEach((element) => observer.observe(element));
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("reveal-ready");
+    };
+  }, []);
+  useEffect(() => {
     const syncProduct = () => {
       const fromSession = sessionStorage.getItem("unizem-product");
       const fromUrl = new URLSearchParams(
@@ -370,7 +395,7 @@ function HomePage() {
         )}
         <section className="section about" id="about">
           <div className="container about-grid">
-            <div className="about-copy">
+            <div className="about-copy" data-reveal>
               <div className="eyebrow">
                 <span /> ABOUT UNIZEM
               </div>
@@ -403,7 +428,7 @@ function HomePage() {
         </section>
         <section className="section products-section" id="products">
           <div className="container">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <div>
                 <div className="eyebrow">
                   <span /> OUR PRODUCTS
@@ -419,7 +444,7 @@ function HomePage() {
                 confirmed against each buyer enquiry.
               </p> */}
             </div>
-            <div className="product-grid">
+            <div className="product-grid" data-reveal="list">
               {products.map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
@@ -428,7 +453,7 @@ function HomePage() {
         </section>
         <section className="trade-section" id="trade">
           <div className="container trade-grid">
-            <div>
+            <div data-reveal>
               <div className="eyebrow light">
                 <span /> HOW WE WORK
               </div>
@@ -445,7 +470,7 @@ function HomePage() {
                 {/* <ArrowRight size={17} /> */}
               </a>
             </div>
-            <div className="trade-steps">
+            <div className="trade-steps" data-reveal="list">
               <div className="step">
                 <span>01</span>
                 <div>
@@ -490,7 +515,7 @@ function HomePage() {
         </section>
         <section className="section quality-section" id="quality">
           <div className="container">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <div>
                 <div className="eyebrow">
                   <span /> QUALITY & TESTING
@@ -506,7 +531,7 @@ function HomePage() {
                 each product lot before shipment.
               </p> */}
             </div>
-            <div className="quality-grid">
+            <div className="quality-grid" data-reveal="list">
               <article>
                 <span>01</span>
                 <h3>Sourcing</h3>
@@ -555,7 +580,7 @@ function HomePage() {
         </section>
         <section className="contact-section" id="contact">
           <div className="container contact-grid">
-            <div className="contact-copy">
+            <div className="contact-copy" data-reveal>
               <div className="eyebrow light">
                 <span /> TRADE ENQUIRIES
               </div>
@@ -604,7 +629,9 @@ function HomePage() {
                   )}
               </div>
             </div>
-            <EnquiryForm initialProduct={prefill} />
+            <div data-reveal="form">
+              <EnquiryForm initialProduct={prefill} />
+            </div>
           </div>
         </section>
       </main>
@@ -771,6 +798,15 @@ function PrivacyPage() {
 }
 function AppRouter() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
+ useEffect(() => {
+  const redirect = sessionStorage.getItem('redirect');
+
+  if (redirect) {
+    sessionStorage.removeItem('redirect');
+    window.history.replaceState(null, '', redirect);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  }
+}, []);
   useEffect(() => {
     const isProduct = path.startsWith("/products/");
     const product = products.find((p) => p.slug === path.split("/")[2]);
