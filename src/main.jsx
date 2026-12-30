@@ -14,6 +14,9 @@ import {
   MessageCircle,
   Download,
   CircleCheck,
+  Instagram,
+  Linkedin,
+  Facebook,
 } from "lucide-react";
 import { company } from "./config/company.js";
 import { products } from "./data/products.js";
@@ -28,8 +31,8 @@ const registrations = [
 ].filter(([, value]) =>
   Boolean(
     value &&
-      !/^abc\d+/i.test(String(value).trim()) &&
-      !String(value).includes("["),
+    !/^abc\d+/i.test(String(value).trim()) &&
+    !String(value).includes("["),
   ),
 );
 
@@ -103,6 +106,21 @@ function ProductImage({ product, className = "" }) {
 function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  useEffect(() => {
+    if (!open) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") close();
+    };
+    const closeOnDesktop = () => {
+      if (window.innerWidth > 1000) close();
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    window.addEventListener("resize", closeOnDesktop);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("resize", closeOnDesktop);
+    };
+  }, [open]);
   return (
     <>
       <div className="topline">
@@ -123,17 +141,34 @@ function Header() {
             aria-controls="primary-navigation"
             aria-label={open ? "Close navigation" : "Open navigation"}
           >
-            <span className={open ? "menu-icon is-open" : "menu-icon"} aria-hidden="true">
+            <span
+              className={open ? "menu-icon is-open" : "menu-icon"}
+              aria-hidden="true"
+            >
               <Menu />
               <X />
             </span>
           </button>
-          <nav id="primary-navigation" className={open ? "nav open" : "nav"} aria-label="Main navigation">
-            <a href="/#about" onClick={close}>About us</a>
-            <a href="/#products" onClick={close}>Products</a>
-            <a href="/#trade" onClick={close}>How we work</a>
-            <a href="/#quality" onClick={close}>Quality & testing</a>
-            <a href="/#contact" className="nav-cta" onClick={close}>Request a quote <ArrowUpRight size={16} /></a>
+          <nav
+            id="primary-navigation"
+            className={open ? "nav open" : "nav"}
+            aria-label="Main navigation"
+          >
+            <a href="/#about" onClick={close}>
+              About us
+            </a>
+            <a href="/#products" onClick={close}>
+              Products
+            </a>
+            <a href="/#trade" onClick={close}>
+              How we work
+            </a>
+            <a href="/#quality" onClick={close}>
+              Quality & testing
+            </a>
+            <a href="/#contact" className="nav-cta" onClick={close}>
+              Request a quote <ArrowUpRight size={16} />
+            </a>
           </nav>
         </div>
       </header>
@@ -157,6 +192,12 @@ function Footer() {
           <a href="/#products">Products</a>
           <a href="/#trade">How we work</a>
           <a href="/#quality">Quality & testing</a>
+          <h4>Follow UniZem</h4>
+          <div className="footer-follow" aria-label="Social media links">
+            <a href="https://www.instagram.com/unizem_international" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18} /></a>
+            <a href="https://www.linkedin.com/company/unizem-international" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={18} /></a>
+          </div>
         </div>
         <div>
           <h4>Get in touch</h4>
@@ -238,24 +279,120 @@ function EnquiryForm({ initialProduct = "" }) {
       <h3>Request a quote</h3>
       <p>Share your buying requirement and preferred specifications.</p>
       <div className="form-row">
-        <label>Full name<input name="fullName" autoComplete="name" required minLength="2" placeholder="Your full name" /></label>
-        <label>Company<input name="company" autoComplete="organization" required placeholder="Company name" /></label>
+        <label>
+          Full name
+          <input
+            name="fullName"
+            autoComplete="name"
+            required
+            minLength="2"
+            placeholder="Your full name"
+          />
+        </label>
+        <label>
+          Company
+          <input
+            name="company"
+            autoComplete="organization"
+            required
+            placeholder="Company name"
+          />
+        </label>
       </div>
-      <label>Business email<input name="email" type="email" autoComplete="email" required placeholder="name@company.com" /></label>
-      <label>Product / variety<select name="product" value={product} onChange={(e) => setProduct(e.target.value)} required><option value="">Select a product</option>{productOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
+      <label>
+        Business email
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          placeholder="name@company.com"
+        />
+      </label>
+      <label>
+        Product / variety
+        <select
+          name="product"
+          value={product}
+          onChange={(e) => setProduct(e.target.value)}
+          required
+        >
+          <option value="">Select a product</option>
+          {productOptions.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </label>
       <div className="form-row">
-        <label>Quantity (MT)<input name="quantityMT" type="number" min="0.1" step="0.1" required placeholder="e.g. 5" /></label>
-        <label>Destination port<input name="destinationPort" required placeholder="e.g. Jebel Ali, UAE" /></label>
+        <label>
+          Quantity (MT)
+          <input
+            name="quantityMT"
+            type="number"
+            min="0.1"
+            step="0.1"
+            required
+            placeholder="e.g. 5"
+          />
+        </label>
+        <label>
+          Destination port
+          <input
+            name="destinationPort"
+            required
+            placeholder="e.g. Jebel Ali, UAE"
+          />
+        </label>
       </div>
-      <label>Requirement message<textarea name="message" rows="4" required minLength="10" placeholder="Tell us about quality, packing, shipment timing and any specifications..." /></label>
-      <label className="honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex="-1" autoComplete="off" /></label>
-      <button className="btn btn-blue" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send enquiry"} <ArrowRight size={17} /></button>
-      {status === "success" && <div className="form-success" role="status"><CircleCheck size={22} aria-hidden="true" /><div><strong>Requirement received</strong><p>{submittedProduct ? `We’ll review your ${submittedProduct} requirement next.` : "We’ll review your trade requirement next."}</p></div></div>}
-      {status === "error" && <p className="form-error" role="alert">{error}</p>}
-      <p className="form-privacy">By submitting, you agree to our <a href="/privacy">Privacy Policy</a>.</p>
+      <label>
+        Requirement message
+        <textarea
+          name="message"
+          rows="4"
+          required
+          minLength="10"
+          placeholder="Tell us about quality, packing, shipment timing and any specifications..."
+        />
+      </label>
+      <label className="honeypot" aria-hidden="true">
+        Leave this field empty
+        <input name="website" tabIndex="-1" autoComplete="off" />
+      </label>
+      <button
+        className="btn btn-blue"
+        type="submit"
+        disabled={status === "sending"}
+      >
+        {status === "sending" ? "Sending…" : "Send enquiry"}{" "}
+        <ArrowRight size={17} />
+      </button>
+      {status === "success" && (
+        <div className="form-success" role="status">
+          <CircleCheck size={22} aria-hidden="true" />
+          <div>
+            <strong>Requirement received</strong>
+            <p>
+              {submittedProduct
+                ? `We’ll review your ${submittedProduct} requirement next.`
+                : "We’ll review your trade requirement next."}
+            </p>
+          </div>
+        </div>
+      )}
+      {status === "error" && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
+      <p className="form-privacy">
+        By submitting, you agree to our <a href="/privacy">Privacy Policy</a>.
+      </p>
     </form>
   );
 }
+
 function ProductCard({ product }) {
   return (
     <article className="product-card">
@@ -267,16 +404,23 @@ function ProductCard({ product }) {
         <ProductImage product={product} className="product-image" />
       </a>
       <div className="product-info">
-        <small>INDIAN CHILLI & SPICES</small>
+        <small>INDIAN PRODUCE</small>
         <h3>{product.name}</h3>
         <p>{product.short}</p>
         <div className="product-actions">
-          <a href={`/products/${product.slug}`}>View specifications <ArrowUpRight size={16} /></a>
+          <div className="product-trade-terms">
+            <span>Trade Terms</span>
+            <span className="product-trade-badge">FOB / CIF</span>
+          </div>
+          <a className="product-quote-link" href={`/products/${product.slug}`}>
+            View specifications 
+          </a>
         </div>
       </div>
     </article>
   );
 }
+
 function HomePage() {
   const [prefill, setPrefill] = useState("");
   useEffect(() => {
@@ -416,11 +560,24 @@ function HomePage() {
               <div className="founders">
                 <div>
                   <strong>Shaikh Inzemam</strong>
-                  <span>Founder</span>
+                  <span>
+                    <b>Founder</b> <br />
+                    Leads grower-belt sourcing, grade verification, and
+                    pre-shipment quality checks across key Indian chilli and
+                    spice markets. Ensures every lot meets confirmed buyer
+                    parameters for colour, pungency, moisture, and packing.
+                  </span>
                 </div>
+                <br />
                 <div>
                   <strong>Khizar Mirza</strong>
-                  <span>Co-Founder</span>
+                  <span>
+                   <b> Co-Founder </b>
+                   <br /> Oversees international buyer relations,
+                    commercial documentation, and end-to-end export logistics.
+                    Coordinates freight schedules, customs compliance, and
+                    timely container dispatch to UAE and Middle East ports.
+                  </span>
                 </div>
               </div>
             </div>
@@ -466,7 +623,7 @@ function HomePage() {
                 conversation clear and every step considered.
               </p>
               <a href="#contact" className="btn btn-white">
-                Discuss your requirement 
+                Discuss your requirement
                 {/* <ArrowRight size={17} /> */}
               </a>
             </div>
@@ -798,15 +955,15 @@ function PrivacyPage() {
 }
 function AppRouter() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
- useEffect(() => {
-  const redirect = sessionStorage.getItem('redirect');
+  useEffect(() => {
+    const redirect = sessionStorage.getItem("redirect");
 
-  if (redirect) {
-    sessionStorage.removeItem('redirect');
-    window.history.replaceState(null, '', redirect);
-    window.dispatchEvent(new PopStateEvent('popstate'));
-  }
-}, []);
+    if (redirect) {
+      sessionStorage.removeItem("redirect");
+      window.history.replaceState(null, "", redirect);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+  }, []);
   useEffect(() => {
     const isProduct = path.startsWith("/products/");
     const product = products.find((p) => p.slug === path.split("/")[2]);
